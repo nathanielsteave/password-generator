@@ -1,0 +1,305 @@
+/* 1. Variabel CSS */
+:root {
+    /* Mode Terang */
+    --bg-color: #f0f2f5;
+    --bg-gradient: radial-gradient(at 0% 0%, #dbe8ff 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #d8fff3 0px, transparent 50%);
+    --text-color: #2c3e50;
+    --text-light: #555;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --input-bg: rgba(0, 0, 0, 0.03);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #007aff;
+    --blur: 15px;
+    --sun-color: #f39c12;
+    --moon-color: #f2f2f7;
+}
+body.dark-mode {
+    /* Mode Gelap */
+    --bg-color: #1c1c1e;
+    --bg-gradient: radial-gradient(at 0% 0%, #3a3a5e 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #30544a 0px, transparent 50%);
+    --text-color: #f2f2f7;
+    --text-light: #9e9e9e;
+    --card-bg: rgba(44, 44, 46, 0.7);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #0a84ff;
+    --sun-color: #f39c12;
+    --moon-color: #f2f2f7;
+}
+
+/* 2. Style Dasar & Background Animasi */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    animation: moveBlobs 25s linear infinite alternate;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+@keyframes moveBlobs {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. Tombol Toggle Tema (Animasi) */
+.theme-toggle-btn {
+    position: fixed; top: 20px; right: 20px;
+    width: 45px; height: 45px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 12px;
+    color: var(--text-color);
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+.sun-moon-wrapper {
+    width: 100%; height: 100%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+}
+.sun, .moon {
+    position: absolute; width: 22px; height: 22px;
+    border-radius: 50%;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.sun { background-color: var(--sun-color); transform: translateY(0); }
+.moon {
+    background-color: var(--moon-color);
+    transform: translateY(150%);
+    box-shadow: -3px 2px 0 2px var(--card-bg) inset;
+    body.dark-mode & { box-shadow: -3px 2px 0 2px var(--card-bg) inset; }
+}
+body.dark-mode .sun { transform: translateY(-150%); }
+body.dark-mode .moon { transform: translateY(0); }
+
+/* 4. Kontainer Utama */
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    border-radius: 20px;
+    padding: 35px;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; }
+header p { font-size: 1.1rem; color: var(--text-light); }
+
+/* 5. Modul (Kartu di dalam kartu) */
+.module {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.5s ease;
+}
+
+/* Modul Tampilan Password */
+.password-display-module {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#password-display {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    user-select: all; /* Mudah di-select */
+}
+#password-display::placeholder {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+.icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.icon-btn:hover {
+    background-color: var(--border-color);
+}
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+/* Modul Pengaturan */
+.setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.setting label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+#length-display {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Style Slider Kustom */
+input[type=range] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--border-color);
+    border-radius: 3px;
+    outline: none;
+    margin-bottom: 15px;
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    margin-top: -8px; /* Pusatkan thumb */
+}
+input[type=range]:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px var(--primary-color), 0 0 5px rgba(0,0,0,0.1);
+}
+/* Firefox */
+input[type=range]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+}
+.option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.option label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* Style Toggle Switch Kustom */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--border-color);
+    transition: 0.4s;
+    border-radius: 28px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px; width: 20px;
+    left: 4px; bottom: 4px;
+    background-color: #fff;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* Tombol Aksi Utama */
+.cta-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+.cta-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+.cta-button:active {
+    transform: translateY(0);
+}
+
+/* Responsif */
+@media (max-width: 480px) {
+    .container { padding: 25px; }
+    header h1 { font-size: 1.8rem; }
+    header p { font-size: 1rem; }
+    #password-display { font-size: 1.2rem; }
+    #password-display::placeholder { font-size: 1rem; }
+    .options-grid {
+        /* Opsi 2 kolom di HP */
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .option {
+        /* Tumpuk vertikal di HP */
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+}
